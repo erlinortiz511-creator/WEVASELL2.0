@@ -20,10 +20,12 @@ class PantallaConfig(tk.Frame):
         self.azul = "#4682B4"
         self.fondo = "#f1eaea"
  # ---------- MENÚ LATERAL ----------
-        menu = tk.Frame(self, bg="#2F4F4F", width=180)
+        verde = "#0D1627"
+        gris = "#0D1627"
+        menu = tk.Frame(self, bg=gris, width=180)
         menu.pack(side="left", fill="y")
 
-        tk.Label(menu, text="WaveSell", bg="#2F4F4F", fg="white",
+        tk.Label(menu, text="WaveSell", bg=verde, fg="white",
                  font=("Arial", 15, "bold")).pack(pady=20)
         if Image is not None and ImageTk is not None:
             try:
@@ -31,7 +33,7 @@ class PantallaConfig(tk.Frame):
                 self._imagen_fondo = ImageTk.PhotoImage(imagen)
                 lbl_fondo = tk.Label(menu, image=self._imagen_fondo)
                 lbl_fondo.place(x=0, y=200, relwidth=1, relheight=1)
-                lbl_fondo.config(bg="#2F4F4F")
+                lbl_fondo.config(bg=gris)
             except Exception:
                 
                 pass

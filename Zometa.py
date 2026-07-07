@@ -23,6 +23,8 @@ class PantallaDashboard(tk.Frame):
         verde = "#2F4F4F"
         gris = "#2F4F4F"
 # ---------- MENÚ LATERAL ----------
+        verde = "#0D1627"
+        gris = "#0D1627"
         menu = tk.Frame(self, bg=gris, width=180)
         menu.pack(side="left", fill="y")
 
@@ -36,7 +38,7 @@ class PantallaDashboard(tk.Frame):
                 self._imagen_fondo = ImageTk.PhotoImage(imagen)
                 lbl_fondo = tk.Label(menu, image=self._imagen_fondo)
                 lbl_fondo.place(x=0, y=200, relwidth=1, relheight=1)
-                lbl_fondo.config(bg="#2F4F4F")
+                lbl_fondo.config(bg=gris)
             except Exception:
                 
                 pass
