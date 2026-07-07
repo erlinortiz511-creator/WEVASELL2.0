@@ -48,7 +48,7 @@ class PantallaLogin(tk.Frame):
     def validar_login(self):
         usuario = self.entry_usuario.get()
         clave = self.entry_pass.get()
-        if usuario == "name" and clave == "123":
+        if usuario == "admin" and clave == "123":
             self.controller.mostrar_pantalla("PantallaClientes")
         else:
             messagebox.showerror("Error", "Credenciales incorrectas")

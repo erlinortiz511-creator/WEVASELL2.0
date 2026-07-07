@@ -1,6 +1,5 @@
 import tkinter as tk
 from tkinter import messagebox
-
 from diego import PantallaLogin
 from screen_dayana import PantallaClientes
 from screen_Angi import PantallaInventario
@@ -23,8 +22,7 @@ class App(tk.Tk):
         contenedor.grid_columnconfigure(0, weight=1)
 
         self.frames = {}
-        for Pantalla in (PantallaLogin, PantallaClientes, PantallaInventario,
-                         PantallaReportes, PantallaConfig, PantallaDashboard,ventas):
+        for Pantalla in (PantallaLogin, PantallaClientes, PantallaInventario,PantallaReportes, PantallaConfig, PantallaDashboard, ventas):
             nombre = Pantalla.__name__
             frame = Pantalla(parent=contenedor, controller=self)
             self.frames[nombre] = frame
