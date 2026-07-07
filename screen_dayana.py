@@ -10,8 +10,8 @@ class PantallaClientes(tk.Frame):
     def __init__(self, parent, controller):
         super().__init__(parent)
         self.controller = controller
-        verde = "#2F4F4F"
-        gris = "#2F4F4F"
+        verde = "#0D1627"
+        gris = "#0D1627"
 
         # ---------- MENÚ LATERAL ----------
         menu = tk.Frame(self, bg=gris, width=180)
@@ -27,7 +27,7 @@ class PantallaClientes(tk.Frame):
                 self._imagen_fondo = ImageTk.PhotoImage(imagen)
                 lbl_fondo = tk.Label(menu, image=self._imagen_fondo)
                 lbl_fondo.place(x=0, y=200, relwidth=1, relheight=1)
-                lbl_fondo.config(bg="#2F4F4F")
+                lbl_fondo.config(bg=gris)
             except Exception:
                 
                 pass
@@ -62,12 +62,12 @@ class PantallaClientes(tk.Frame):
         tk.Label(formulario, text="Teléfono:").grid(row=1, column=0, pady=5)
 
       
-        vcmd = (self.register(self._solo_numeros), "%P")
+        vcmd = (self.register(self._solo_numeros), "%@P")
         self.telefono = tk.Entry(formulario, width=30, validate="key", validatecommand=vcmd)
         self.telefono.grid(row=1, column=1)
 
         tk.Label(formulario, text="Correo:").grid(row=2, column=0, pady=5)
-        vcmd = (self.register(self._solo_numeros), "%@p")
+        vcmd = (self.register(self._solo_numeros), "%@P")
         self.correo = tk.Entry(formulario, width=30)
         self.correo.grid(row=2, column=1)
 

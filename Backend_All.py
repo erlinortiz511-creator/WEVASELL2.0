@@ -7,6 +7,7 @@ from screen_Angi import PantallaInventario
 from notificasiones import PantallaReportes
 from screen_de_nuria_y_gisell import PantallaConfig
 from Zometa import PantallaDashboard
+from ventas import ventas
 
 class App(tk.Tk):
     def __init__(self):
@@ -23,7 +24,7 @@ class App(tk.Tk):
 
         self.frames = {}
         for Pantalla in (PantallaLogin, PantallaClientes, PantallaInventario,
-                         PantallaReportes, PantallaConfig, PantallaDashboard,):
+                         PantallaReportes, PantallaConfig, PantallaDashboard,ventas):
             nombre = Pantalla.__name__
             frame = Pantalla(parent=contenedor, controller=self)
             self.frames[nombre] = frame
