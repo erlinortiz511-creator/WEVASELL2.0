@@ -1,1 +1,0 @@
-# WEVASELL2.0

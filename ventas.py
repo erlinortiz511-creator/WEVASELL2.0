@@ -1,6 +1,10 @@
 import tkinter as tk
 from tkinter import ttk
 
+try:
+    from PIL import Image, ImageTk
+except ImportError:
+    Image = ImageTk = None
 
 class ventas(tk.Frame):
     def __init__(self, parent, controller):
@@ -8,9 +12,9 @@ class ventas(tk.Frame):
         self.controller = controller
 
         # Colores
-        verde = "#2E8B57"
-        azul = "#4682B4"
-        gris = "#2F4F4F"
+        verde = "#016321"
+        azul = "#1365FE"
+        gris = "#0D1627"
 
         # Menú lateral
         menu = tk.Frame(self, bg=gris, width=180)
@@ -23,20 +27,29 @@ class ventas(tk.Frame):
             fg="white",
             font=("Arial", 15, "bold")
         ).pack(pady=20)
-
-        tk.Button(menu, text="Clientes", width=18, bg="Gray",
-                  command=lambda: controller.mostrar_pantalla("PantallaClientes")).pack(pady=5)
-        tk.Button(menu, text="Ventas", width=18, bg="Gray",
-                  command=lambda: controller.mostrar_pantalla("ventas")).pack(pady=5)
-        tk.Button(menu, text="Dashboard y pos", width=18, bg="Gray",
-                  command=lambda: controller.mostrar_pantalla("PantallaDashboard")).pack(pady=5)
-        tk.Button(menu, text="inventario y productos", width=18, bg="Gray",
-                  command=lambda: controller.mostrar_pantalla("PantallaInventario")).pack(pady=5)
-        tk.Button(menu, text="reportes y notificaciones", width=18, bg="Gray",
-                  command=lambda: controller.mostrar_pantalla("PantallaReportes")).pack(pady=5)
-        tk.Button(menu, text="Backup y configuración", width=18, bg="Gray",
-                  command=lambda: controller.mostrar_pantalla("PantallaConfig")).pack(pady=5)
-
+        if Image is not None and ImageTk is not None:
+            try:
+                imagen = Image.open("Image.jpg").resize((150, 150))
+                self._imagen_fondo = ImageTk.PhotoImage(imagen)
+                lbl_fondo = tk.Label(menu, image=self._imagen_fondo)
+                lbl_fondo.place(x=0, y=200, relwidth=1, relheight=1)
+                lbl_fondo.config(bg=gris)
+            except Exception:
+                
+                pass
+        botones = [
+            ("Clientes", "PantallaClientes"),
+            ("Ventas", "ventas"),
+            ("Dashboard y POS", "PantallaDashboard"),
+            ("Inventario", "PantallaInventario"),
+            ("Reportes y Notificaciones", "PantallaReportes"),
+            ("Backup y Configuración", "PantallaConfig"),
+        ]
+        for texto, destino in botones:
+            tk.Button(
+                menu, text=texto, fg="white", width=18, bg="gray",
+                command=lambda d=destino: self.controller.mostrar_pantalla(d)
+            ).pack(pady=5)
         # Área principal
         contenido = tk.Frame(self, bg="white")
         contenido.pack(fill="both", expand=True)

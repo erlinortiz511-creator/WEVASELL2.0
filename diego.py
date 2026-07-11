@@ -28,7 +28,7 @@ class PantallaLogin(tk.Frame):
         ).pack(pady=20)
  
         caja = tk.Frame(self, bg="white")
-        caja.place(x=960, y=150, width=300, height=380)
+        caja.place(x=790, y=150, width=300, height=380)
  
         tk.Label(caja, text="Iniciar Sesión", font=("Arial", 18, "bold"), bg="white").pack(pady=20)
  
@@ -44,12 +44,18 @@ class PantallaLogin(tk.Frame):
             caja, text="Iniciar Sesión", bg="#4CAF50", fg="white",
             width=20, command=self.validar_login
         ).pack(pady=25)
- 
+
+        tk.Button(
+    caja, text="Registrarse", bg="#0522FF", fg="white",
+    width=20, command=lambda: self.controller.mostrar_pantalla("PantallaRegistro")
+).pack(pady=1)
     def validar_login(self):
         usuario = self.entry_usuario.get()
         clave = self.entry_pass.get()
         if usuario == "admin" and clave == "123":
             self.controller.mostrar_pantalla("PantallaClientes")
+        elif usuario == "" and clave == "":
+            messagebox.showwarning("no hay ventana", "No hay ventana disponible")
         else:
             messagebox.showerror("Error", "Credenciales incorrectas")
  

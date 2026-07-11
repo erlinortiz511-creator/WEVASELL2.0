@@ -7,7 +7,7 @@ from notificasiones import PantallaReportes
 from screen_de_nuria_y_gisell import PantallaConfig
 from Zometa import PantallaDashboard
 from ventas import ventas
-
+from register import PantallaRegistro
 class App(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -22,7 +22,7 @@ class App(tk.Tk):
         contenedor.grid_columnconfigure(0, weight=1)
 
         self.frames = {}
-        for Pantalla in (PantallaLogin, PantallaClientes, PantallaInventario,PantallaReportes, PantallaConfig, PantallaDashboard, ventas):
+        for Pantalla in (PantallaLogin, PantallaClientes, PantallaInventario,PantallaReportes, PantallaConfig, PantallaDashboard, ventas, PantallaRegistro):
             nombre = Pantalla.__name__
             frame = Pantalla(parent=contenedor, controller=self)
             self.frames[nombre] = frame

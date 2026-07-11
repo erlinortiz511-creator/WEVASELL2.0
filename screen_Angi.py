@@ -31,7 +31,7 @@ class PantallaInventario(tk.Frame):
         # (texto_boton, nombre_de_la_clase_destino)
         botones = [
             ("Clientes", "PantallaClientes"),
-            ("Ventas", "PantallaVentas"),
+            ("Ventas", "ventas"),
             ("Dashboard y POS", "PantallaDashboard"),
             ("Inventario", "PantallaInventario"),
             ("Reportes y Notificaciones", "PantallaReportes"),

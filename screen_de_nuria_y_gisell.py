@@ -40,7 +40,7 @@ class PantallaConfig(tk.Frame):
         # (texto_boton, nombre_de_la_clase_destino)
         botones = [
             ("Clientes", "PantallaClientes"),
-            ("Ventas", "PantallaVentas"),
+            ("Ventas", "ventas"),
             ("Dashboard y POS", "PantallaDashboard"),
             ("Inventario", "PantallaInventario"),
             ("Reportes y Notificaciones", "PantallaReportes"),
@@ -51,7 +51,6 @@ class PantallaConfig(tk.Frame):
                 menu, text=texto, fg="white", width=18, bg="gray",
                 command=lambda d=destino: self.controller.mostrar_pantalla(d)
             ).pack(pady=5)
-           
         self.usuarios = [
             ("U001", "Carlos López", "carlos.l", "Administrador", "Activo"),
             ("U002", "María García", "maria.g", "Empleado", "Inactivo"),
